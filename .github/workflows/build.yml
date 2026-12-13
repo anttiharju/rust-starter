@@ -12,7 +12,6 @@ concurrency:
 jobs:
   plan:
     name: Plan
-    cache-mode: write-only
     uses: $/.github/workflows/plan.yml
     permissions:
       contents: read
