@@ -9,8 +9,8 @@ fn run() -> (String, String) {
 
 #[test]
 fn test_version() {
-    let timestamp = if let Some(time) = option_env!("NIX_BUILD_TIME") {
-        time.to_owned()
+    let timestamp = if !std::path::Path::new(".git").exists() {
+        std::fs::read_to_string("COMMIT_TIME").unwrap().trim().to_owned()
     } else {
         let output = std::process::Command::new("git")
             .args(["log", "-1", "--format=%cd", "--date=iso-strict-local"])
