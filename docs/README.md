@@ -2,8 +2,6 @@
 
 `rust-starter` is a template for my Rust projects to make it easier to start new ones.
 
-`-V` and `--version` show the program name and the Cargo package version.
-
 How to use (only works for Antti):
 
 1. Use template. Do not choose a repository name that ends with `-starter`

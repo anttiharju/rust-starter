@@ -8,14 +8,6 @@ fn run() -> (String, String) {
 }
 
 #[test]
-fn test_version() {
-    let expected = concat!("rust-starter ", env!("CARGO_PKG_VERSION"), "\n");
-    for flag in ["-V", "--version"] {
-        cargo_bin_cmd!("rust-starter").arg(flag).assert().success().stdout(expected).stderr("");
-    }
-}
-
-#[test]
 fn test_changes_output() {
     let (stdout, stderr) = run();
 
