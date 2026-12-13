@@ -9,19 +9,24 @@ fn run() -> (String, String) {
 
 #[test]
 fn test_version() {
+    let timestamp = if let Some(time) = option_env!("NIX_BUILD_TIME") {
+        time.to_owned()
+    } else {
+        let output = std::process::Command::new("git")
+            .args(["log", "-1", "--format=%cd", "--date=iso-strict-local"])
+            .env("TZ", "UTC")
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        String::from_utf8(output.stdout).unwrap().trim().replace("+00:00", "Z")
+    };
+    let expected = format!("{} {} built on {timestamp}\n", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
     for flag in ["-V", "--version"] {
         cargo_bin_cmd!("rust-starter")
             .arg(flag)
             .assert()
             .success()
-            .stdout(concat!(
-                env!("CARGO_PKG_NAME"),
-                " ",
-                env!("CARGO_PKG_VERSION"),
-                " built on ",
-                env!("BUILD_TIME"),
-                "\n"
-            ))
+            .stdout(expected.clone())
             .stderr("");
     }
 }

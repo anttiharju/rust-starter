@@ -2,10 +2,9 @@
 
 `rust-starter` is a template for my Rust projects to make it easier to start new ones.
 
-`-V` and `--version` show the Cargo package version and the UTC build time.
+`-V` and `--version` show the Cargo package version and the UTC timestamp of the latest source commit.
 For example, `rust-starter 0.0.0 built on 2026-12-13T09:33:41Z`.
-The build script uses `date -u` on the build host. Cached binaries keep their original timestamp.
-The NUR package uses the UTC commit time of the source revision instead. This keeps the timestamp consistent across rebuilds.
+The build script reads the timestamp from Git. The NUR package supplies the same timestamp for its source archive.
 
 How to use (only works for Antti):
 
