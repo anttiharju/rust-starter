@@ -2,7 +2,6 @@
 set -euo pipefail
 
 capture() {
-  eval "export $1=\"$2\""
   echo "export $1=\"$2\""
 }
 
