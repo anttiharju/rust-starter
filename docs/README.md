@@ -31,15 +31,3 @@ How to use (only works for Antti):
 8. Go to repository Settings -> Pages
    - Source -> GitHub Actions
    - Check Enforce HTTPS
-
-## Local validation
-
-Run `nix develop -c lefthook run all` to run both sets of Git hooks.
-
-## Release previews
-
-Run `.release/render.sh homebrew-tap` to preview the Homebrew formula.
-Run `.release/render.sh nur-packages` to preview the Nix package.
-
-Each command writes to `.output/` in the corresponding package directory under `.release/`.
-Before the first tag, the Homebrew preview uses `TBD` for checksums.
