@@ -1,6 +1,11 @@
 use std::process::Command;
 
 fn main() {
+    if let Some(timestamp) = option_env!("NIX_BUILD_TIME") {
+        println!("cargo::rustc-env=BUILD_TIME={timestamp}");
+        return;
+    }
+
     let output = Command::new("date")
         .args(["-u", "+%Y-%m-%dT%H:%M:%SZ"])
         .output()

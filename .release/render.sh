@@ -64,6 +64,9 @@ calculate_key() {
   local pkg="$1"
   content=$(git log -1 --format=%H -- "$repo_root/.release/$pkg" "$repo_root/.release/render.sh")
   tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "no_tag")
+  if [[ "$pkg" == nur-packages ]]; then
+    content="$content-$GITHUB_SHA"
+  fi
   echo "$tag-$content-$CHECKSUM_MODE"
 }
 
