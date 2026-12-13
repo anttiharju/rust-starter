@@ -1,28 +1,58 @@
 name: "Cache"
-description: "Do not repeat yourself"
+description: "Restore caches on pull requests and save missing caches on pushes to main."
 
 runs:
   using: "composite"
   steps:
-    - name: Compute dependency hash
-      id: stable_deps
+    - name: Compute cache keys
+      id: keys
       shell: bash
+      env:
+        PLATFORM: ${{ runner.os }}-${{ runner.arch }}
+        BUILD_HASH: ${{ hashFiles('.cargo/**', 'Cargo.toml', 'Cargo.lock', 'flake.nix', 'flake.lock') }}
       run: |
         HASH=$(cat Cargo.toml Cargo.lock flake.nix flake.lock | sha256sum | cut -d ' ' -f1)
-        echo "hash=$HASH"
-        echo "hash=$HASH" >> $GITHUB_OUTPUT
-    - name: Cargo cache
-      uses: actions/cache@v6
+        {
+          echo "cargo=Cargo-$PLATFORM-$HASH"
+          echo "zig=Zig-$PLATFORM-$BUILD_HASH"
+          echo "build=Build-$PLATFORM-$BUILD_HASH"
+        } >> "$GITHUB_OUTPUT"
+    - name: Restore Cargo cache
+      if: github.event_name == 'pull_request'
+      uses: actions/cache/restore@v6
       with:
         path: ~/.cargo
-        key: Cargo-${{ runner.os }}-${{ runner.arch }}-${{ steps.stable_deps.outputs.hash }}
-    - name: Zig cache
-      uses: actions/cache@v6
+        key: ${{ steps.keys.outputs.cargo }}
+    - name: Restore Zig cache
+      if: github.event_name == 'pull_request'
+      uses: actions/cache/restore@v6
       with:
         path: ~/.cache/zig
-        key: Zig-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.cargo/**', 'Cargo.toml', 'Cargo.lock', 'flake.nix', 'flake.lock') }}
-    - name: Build cache
-      uses: actions/cache@v6
+        key: ${{ steps.keys.outputs.zig }}
+    - name: Restore build cache
+      if: github.event_name == 'pull_request'
+      uses: actions/cache/restore@v6
       with:
         path: target
-        key: Build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.cargo/**', 'Cargo.toml', 'Cargo.lock', 'flake.nix', 'flake.lock') }}
+        key: ${{ steps.keys.outputs.build }}
+    - name: Save Cargo cache
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: actions/cache@v6
+      with:
+        lookup-only: true
+        path: ~/.cargo
+        key: ${{ steps.keys.outputs.cargo }}
+    - name: Save Zig cache
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: actions/cache@v6
+      with:
+        lookup-only: true
+        path: ~/.cache/zig
+        key: ${{ steps.keys.outputs.zig }}
+    - name: Save build cache
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: actions/cache@v6
+      with:
+        lookup-only: true
+        path: target
+        key: ${{ steps.keys.outputs.build }}
