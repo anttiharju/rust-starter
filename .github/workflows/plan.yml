@@ -185,7 +185,6 @@ jobs:
       - if: always() && !cancelled()
         name: action-validator
         run: |
-          # action-validator does not support cache-mode.
           git ls-files -z '.github/workflows/*.yml' '*/action.yml' ':(exclude).github/workflows/build.yml' ':(exclude).github/workflows/pull-request.yml' | xargs --null action-validator --verbose
 
       - if: always() && !cancelled() && (steps.changed.outputs.actionlint == 'true' || github.event_name == 'push')
