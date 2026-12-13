@@ -43,7 +43,9 @@ runs:
             echo "$result" >&2
             case "$result" in
               *"[rejected] (fetch first)"*|*"[rejected] (non-fast-forward)"*)
-                echo "The remote branch advanced. Retry $attempt of 4."
+                delay=$((RANDOM % 10 + 1))
+                echo "The remote branch advanced. Retry $attempt of 4 in ${delay}s."
+                sleep "$delay"
                 git pull --rebase
                 ;;
               *) exit 1 ;;
