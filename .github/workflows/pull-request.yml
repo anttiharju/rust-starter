@@ -1,4 +1,4 @@
-name: Pull request
+name: Pull Request
 permissions: {}
 on:
   pull_request:
