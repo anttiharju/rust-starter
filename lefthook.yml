@@ -30,10 +30,8 @@ pre-commit:
       stage_fixed: true
 
     - name: action-validator
-      run: |
-        # action-validator does not support cache-mode.
-        sed '/^    cache-mode:/d' .github/workflows/plan.yml | action-validator --verbose /dev/stdin &&
-        git ls-files -z '.github/workflows/*.yml' '*/action.yml' ':(exclude).github/workflows/build.yml' ':(exclude).github/workflows/plan.yml' | xargs --null action-validator --verbose
+      # action-validator does not support cache-mode.
+      run: git ls-files -z '.github/workflows/*.yml' '*/action.yml' ':(exclude).github/workflows/build.yml' ':(exclude).github/workflows/pull-request.yml' | xargs --null action-validator --verbose
 
     - name: actionlint
       glob: "{.github/actionlint.yml,.github/*/*.yml}"
