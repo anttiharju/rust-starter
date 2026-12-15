@@ -6,8 +6,7 @@ cache() {
 }
 
 repo="${GITHUB_REPOSITORY##*/}"
-cache PKG_FILENAME "default"
-cache PKG_EXTENSION nix
+cache PKG_OUTPUT "default.nix ../../Cargo.lock ../../LICENSE"
 cache PKG_REPO "$repo"
 cache PKG_VERSION "$VERSION"
 cache PKG_OWNER "${GITHUB_REPOSITORY%%/*}"
