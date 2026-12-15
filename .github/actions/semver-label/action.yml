@@ -123,9 +123,6 @@ runs:
       run: |
         echo "next=$version"
 outputs:
-  type:
-    description: "Type of semantic version bump"
-    value: ${{ steps.release.outputs.type }}
   version:
     description: "Next semantic version"
     value: "${{ steps.bump.outputs.version }}"
