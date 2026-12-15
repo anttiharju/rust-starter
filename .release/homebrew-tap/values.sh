@@ -6,8 +6,7 @@ cache() {
 }
 
 repo="${GITHUB_REPOSITORY##*/}"
-cache PKG_FILENAME "$repo"
-cache PKG_EXTENSION rb
+cache PKG_OUTPUT "$repo.rb"
 cache PKG_REPO "$repo"
 class="$(echo "$repo" | gawk -F'-' '{for(i=1;i<=NF;i++) printf "%s%s", toupper(substr($i,1,1)), substr($i,2)}')"
 cache PKG_CLASS "$class"

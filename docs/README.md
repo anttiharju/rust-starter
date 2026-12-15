@@ -31,3 +31,11 @@ How to use (only works for Antti):
 8. Go to repository Settings -> Pages
    - Source -> GitHub Actions
    - Check Enforce HTTPS
+
+## Release files
+
+Each package declares its output files in `PKG_OUTPUT` in `values.sh`.
+The first name sets the output name and selects the template by file extension.
+The release script copies the other files from paths relative to the package directory.
+
+For example, `default.nix ../../Cargo.lock ../../LICENSE` selects `template.nix` and includes the lockfile and license.

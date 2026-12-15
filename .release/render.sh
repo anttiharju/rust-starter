@@ -90,11 +90,12 @@ fi
 cd -P "$pkg"
 # shellcheck source=/dev/null
 source "values.cache"
-filename="$PKG_FILENAME"
-ext="$PKG_EXTENSION"
+# The first entry names the rendered template. Copy the other files alongside it.
+read -r -a entries <<< "$PKG_OUTPUT"
+filename="${entries[0]}"
 [[ "$output" == /* ]] || output="$repo_root/$output"
 mkdir -p "$output"
-envsubst -i "template.$ext" -no-unset -no-empty > "$output/$filename.$ext"
-if [[ "$pkg" == nur-packages ]]; then
-  cp "$repo_root/Cargo.lock" "$repo_root/LICENSE" "$output/"
+envsubst -i "template.${filename##*.}" -no-unset -no-empty > "$output/$filename"
+if (( ${#entries[@]} > 1 )); then
+  cp "${entries[@]:1}" "$output/"
 fi
